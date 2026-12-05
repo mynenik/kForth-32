@@ -79,6 +79,11 @@
 \  2009-09-26  removed definition of WITHIN  KM
 \  2009-10-05  re-enable use of wordlists; updated CODE, END-CODE, MACRO, and END-MACRO  KM
 \  2020-09-15  requires modules.4th, syscalls.4th, and mc.4th
+\  2026-12-04  fixed octal opcode values for single fpu operand instructions:
+\              FMUL, FSUB, FSUBR, FDIV, FDIVR, FCOM, FCOMP,
+\              The above instructions misassembled for a stack operand e.g,
+\                 n st F<xxx>,
+\              where n is 0 through 7.
 \
 \ Version Specific Notes:
 \ ----------------------
@@ -822,8 +827,8 @@ FC D9: FRNDINT,  FD D9: FSCALE,   FE D9: FSIN,     FF D9: FCOS,
 OCTAL
 
 ( reg/mem/st -- )
-00 fop: FADD,    11 fop: FMUL,    22 fop: FCOM,    33 fop: FCOMP,
-44 fop: FSUB,    55 fop: FSUBR,   66 fop: FDIV,    77 fop: FDIVR,
+      00 fop: FADD,    ( 11) 10 fop: FMUL,    ( 22) 20 fop: FCOM,  ( 33) 30 fop: FCOMP,
+( 44) 40 fop: FSUB,    ( 55) 50 fop: FSUBR,   ( 66) 60 fop: FDIV,  ( 77) 70 fop: FDIVR,
 
 HEX
 
