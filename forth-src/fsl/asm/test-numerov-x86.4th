@@ -1,4 +1,4 @@
-\ numerov-test-x86.4th
+\ test-numerov-x86.4th
 \
 \ Test the Numerov integrator using a known case.
 \
